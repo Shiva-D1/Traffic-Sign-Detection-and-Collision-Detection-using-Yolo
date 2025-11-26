@@ -1,0 +1,13 @@
+train: C:/Users/CRD/Desktop/final_project/dataset/train/images
+val: C:/Users/CRD/Desktop/final_project/dataset/valid/images
+test: C:/Users/CRD/Desktop/final_project/dataset/test/images
+
+nc: 18
+names: ['Hazard', 'L', 'No Entry', 'R', 'Round-About', 'Speed Bump Ahead', 'Speed Limit -100-', 'Speed Limit -60-', 'Speed Limit -70-', 'Speed Limit -80-', 'Speed Limit 30', 'Stop', 'do_not_turn_l', 'do_not_turn_r', 'green_traffic_light', 'red_traffic_light', 'yellow_traffic_light', 'yield sign']
+
+roboflow:
+  workspace: prashant-qp3sw
+  project: traffic-sign-yh4bz
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/prashant-qp3sw/traffic-sign-yh4bz/dataset/3

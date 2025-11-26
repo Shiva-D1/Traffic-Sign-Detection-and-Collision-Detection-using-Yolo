@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Driver Assistant System</title>
+<style>
+body {
+    background: #1e1e1e;
+    color: #f0f0f0;
+    font-family: Segoe UI, sans-serif;
+    text-align: center;
+}
+h1 { color: #00d1b2; margin-top: 20px; }
+button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    background: #00d1b2;
+    color: #1e1e1e;
+    cursor: pointer;
+}
+button:hover { background: #00b39f; }
+#video {
+    margin-top: 20px;
+    border: 4px solid #00d1b2;
+    border-radius: 12px;
+    max-width: 90%;
+}
+</style>
+</head>
+<body>
+<h1>Driver Assistant System</h1>
+
+<button onclick="startTraffic()">Start Traffic Detection</button>
+<button onclick="startLane()">Start Lane + Collision Detection</button>
+<button onclick="stopAll()">Stop All</button>
+
+<br>
+<img id="video" src="" alt="Live Feed">
+
+<script>
+function startFeed() {
+    document.getElementById('video').src = '/video_feed';
+}
+
+function startTraffic() {
+    fetch('/start_traffic').then(r => r.text()).then(() => startFeed());
+}
+
+function startLane() {
+    fetch('/start_lane').then(r => r.text()).then(() => startFeed());
+}
+
+function stopAll() {
+    fetch('/stop_traffic');
+    fetch('/stop_lane');
+    document.getElementById('video').src = '';
+}
+</script>
+</body>
+</html>
